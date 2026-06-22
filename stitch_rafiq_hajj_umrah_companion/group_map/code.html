@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rafiq - Live Map</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#3f4940",
+                        "primary-container": "#006432",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed": "#241a00",
+                        "surface-container": "#eeeef0",
+                        "tertiary-fixed-dim": "#c9c6c0",
+                        "outline": "#6f7a6f",
+                        "surface": "#f9f9fc",
+                        "surface-variant": "#e2e2e5",
+                        "tertiary": "#3f3f3a",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fed65b",
+                        "surface-container-high": "#e8e8ea",
+                        "surface-tint": "#126c39",
+                        "inverse-primary": "#85d99a",
+                        "on-secondary-fixed-variant": "#574500",
+                        "primary-fixed": "#a0f5b4",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#cecbc5",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#005228",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#bfc9bd",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#8ade9f",
+                        "secondary-fixed-dim": "#e9c349",
+                        "secondary": "#735c00",
+                        "inverse-surface": "#2f3133",
+                        "inverse-on-surface": "#f0f0f3",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1c1c18",
+                        "tertiary-fixed": "#e5e2db",
+                        "on-surface": "#1a1c1e",
+                        "background": "#f9f9fc",
+                        "secondary-fixed": "#ffe088",
+                        "tertiary-container": "#575651",
+                        "surface-container-highest": "#e2e2e5",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed": "#00210c",
+                        "primary-fixed-dim": "#85d99a",
+                        "surface-container-low": "#f3f3f6",
+                        "surface-bright": "#f9f9fc",
+                        "on-secondary-container": "#745c00",
+                        "primary": "#004a23",
+                        "surface-dim": "#dadadc",
+                        "on-tertiary-fixed-variant": "#474742",
+                        "on-background": "#1a1c1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "margin-desktop": "120px",
+                        "sm": "8px",
+                        "unit": "8px",
+                        "xxl": "64px",
+                        "margin-mobile": "20px",
+                        "xl": "40px",
+                        "md": "16px",
+                        "gutter": "16px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Lexend"],
+                        "title-md": ["Lexend"],
+                        "body-md": ["Lexend"],
+                        "arabic-display": ["Lexend"],
+                        "headline-lg-mobile": ["Lexend"],
+                        "body-lg": ["Lexend"],
+                        "label-lg": ["Lexend"],
+                        "display-lg": ["Lexend"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                        "title-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "arabic-display": ["36px", {"lineHeight": "52px", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                        "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-container {
+            height: calc(100vh - 80px); /* Space for bottom nav */
+        }
+        .safe-touch {
+            min-height: 48px;
+            min-width: 48px;
+        }
+        /* Custom animations for the SOS button pulse */
+        @keyframes pulse-red {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(186, 26, 26, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        .sos-pulse {
+            animation: pulse-red 2s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body-md text-on-surface antialiased overflow-hidden">
+<!-- Top Navigation Bar (Shared Component: TopAppBar) -->
+<header class="bg-surface dark:bg-surface-dim shadow-sm docked full-width top-0 flex justify-between items-center px-margin-mobile h-16 w-full fixed z-50">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="A clean professional profile portrait of an elderly pilgrim with a friendly smile, wearing a modest white scarf, set against a blurred background of a modern travel lounge. The lighting is soft and warm, maintaining the high-end corporate aesthetic with a focus on accessibility and trust." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDf60Z02VTJe01cVT4aKvdYfLi-R31TC6VaoXLale6_ZDSZcIGYvDbpgsTQaZ1XCN7M8OjiAq6Bt1hk1miraIxx_oQw7__KChht2IHxYX_bVbDqNqEgf3BTJavrxTF-kaMidPKkMIbLZt9tTrCg6rwTSkRrU2O9k7l8S7NaYIt0z6ptrUugKXKwuY_3NB5MUnZiQybdk0DgErBA8goiJPTO65Q2M7sRDBnZSghXfZnoWXE6onSYS604INVBxu3aS4w7EqQIzSmf5o"/>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-label-lg text-primary leading-tight">Ahmed Family Trip</span>
+<span class="text-xs font-bold text-on-surface-variant tracking-wider">Join Code: RFQ-782</span>
+</div>
+</div>
+<button class="material-symbols-outlined text-primary dark:text-primary-fixed safe-touch active:scale-95 transition-transform" data-icon="notifications">notifications</button>
+</header>
+<!-- Map Canvas (Main Content) -->
+<main class="relative w-full h-screen">
+<!-- Full Screen Map Background -->
+<div class="absolute inset-0 w-full h-full z-0 bg-surface-container" data-location="Makkah" style="">
+<img class="w-full h-full object-cover grayscale opacity-80" data-alt="A highly detailed, clean vector-style bird's eye view map of the Makkah Grand Mosque area, featuring minimalist white and soft grey architectural outlines. The aesthetic is modern and tranquil, with subtle green paths indicating movement and soft amber highlights for key landmarks. The lighting is bright and airy, resembling a professional navigation interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz9BeBvC-ikeuk1yg3B6BDO0TAembuQDdm1fmDXDzKyOtnbJw4JHAceGKSdHBMrlE97iNXOFw8EEBJRBnZpGFiMYg1mcUqQhZYrvT8w-ikaMLy2kH9cPkncgrt54Xu904xpvyYztr56vZcosOLignRXYeILEGWMIRPZKqVuA5BuQbmHQyNzS3Zn1IAyW2F0icBTGBE50QFrAZhMOm5cOnbIsvi8asLeqy1nn_tEdxMuZ44ewUw501DNE0R98cBK-GgE0F-bIUA1xM"/>
+</div>
+<!-- Group Member Pins (Floating on Map) -->
+<!-- Abdullah Ahmed -->
+<div class="absolute top-[35%] left-[45%] z-10 flex flex-col items-center">
+<div class="relative">
+<div class="w-12 h-12 rounded-full border-2 border-white shadow-lg overflow-hidden bg-white">
+<img class="w-full h-full object-cover" data-alt="A sharp, medium close-up headshot of a middle-aged man with a neat beard, representing a group leader. The style is clear and photographic, optimized for a UI avatar with bright, natural lighting and a calm, reliable expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1hB4O0Y1k1wAw8pkDN7RSUJOv3t4qPd8UzIk4cPwfel7T85zw1wDjqlAdvlvF4xebkj2F7jcSGkZge_cHycBni5SVrDIVRa7frtnayeHpxZ_jSjM1RJnU-Czgz-ElTyv6jWtiDyCYbfKQxOYE2tBR8nOVraDiSHyMgOfJMNg4dDKAYD3MxYeQlVtwJGKdLcMIjukCIGdi_62lE-V5t_BaY20Tg1hk3zO-DR9MMWZ6lfe6GrtxUx4oqtjNj8hebCo04uyFSNJ0tbk"/>
+</div>
+<div class="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
+</div>
+<div class="bg-surface/90 backdrop-blur-sm px-2 py-0.5 rounded-full mt-1 shadow-sm border border-outline-variant">
+<span class="text-[10px] font-bold text-primary">Abdullah</span>
+</div>
+</div>
+<!-- Sara Ahmed -->
+<div class="absolute top-[50%] left-[25%] z-10 flex flex-col items-center">
+<div class="relative">
+<div class="w-10 h-10 rounded-full border-2 border-white shadow-lg overflow-hidden bg-secondary-container flex items-center justify-center">
+<span class="text-on-secondary-container font-bold text-sm">SA</span>
+</div>
+<div class="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+</div>
+<div class="bg-surface/90 backdrop-blur-sm px-2 py-0.5 rounded-full mt-1 shadow-sm border border-outline-variant">
+<span class="text-[10px] font-bold text-primary">Sara</span>
+</div>
+</div>
+<!-- Meeting Point Card -->
+<div class="absolute bottom-28 left-4 right-4 z-20">
+<div class="bg-white/95 backdrop-blur-md rounded-xl p-md shadow-lg border border-outline-variant/30 flex items-center gap-md">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="meeting_room">meeting_room</span>
+</div>
+<div class="flex-1">
+<h3 class="font-title-md text-on-surface text-sm">Meeting Point</h3>
+<p class="text-primary font-bold text-sm">Gate 79 at 4:30 PM</p>
+<p class="text-[11px] text-on-surface-variant">Arrive in 15 minutes</p>
+</div>
+<button class="h-10 px-4 bg-primary text-white rounded-full text-xs font-bold safe-touch active:opacity-90">
+                    Directions
+                </button>
+</div>
+</div>
+<!-- SOS Floating Action Button -->
+<button class="fixed bottom-24 right-4 z-30 w-16 h-16 bg-error text-white rounded-full shadow-2xl flex flex-col items-center justify-center sos-pulse safe-touch active:scale-95 transition-transform">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1" data-icon="emergency_share" style="font-variation-settings: 'FILL' 1;">emergency_share</span>
+<span class="text-[10px] font-extrabold uppercase tracking-tighter">SOS</span>
+</button>
+</main>
+<!-- Bottom Navigation Bar (Shared Component: BottomNavBar) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-4 bg-surface-container dark:bg-surface-container-high shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50 rounded-t-xl">
+<!-- Map (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-lg text-label-lg">Map</span>
+</a>
+<!-- Expenses -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-lg text-label-lg">Expenses</span>
+</a>
+<!-- Rituals -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="checklist_rtl">checklist_rtl</span>
+<span class="font-label-lg text-label-lg">Rituals</span>
+</a>
+<!-- Chat -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-label-lg text-label-lg">Chat</span>
+</a>
+</nav>
+<script>
+        // Simple micro-interaction for the map pins
+        document.addEventListener('DOMContentLoaded', () => {
+            const pins = document.querySelectorAll('.absolute.z-10');
+            pins.forEach(pin => {
+                pin.addEventListener('click', () => {
+                    pin.style.transform = 'scale(1.1)';
+                    setTimeout(() => pin.style.transform = 'scale(1)', 200);
+                });
+            });
+
+            // Toggle active state for nav items (UI Demonstration Only)
+            const navItems = document.querySelectorAll('nav a');
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    navItems.forEach(i => {
+                        i.classList.remove('bg-primary-container', 'text-on-primary-container', 'rounded-full', 'px-4', 'py-1');
+                        i.classList.add('text-on-surface-variant');
+                        const icon = i.querySelector('.material-symbols-outlined');
+                        if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+                    });
+                    item.classList.add('bg-primary-container', 'text-on-primary-container', 'rounded-full', 'px-4', 'py-1');
+                    item.classList.remove('text-on-surface-variant');
+                    const activeIcon = item.querySelector('.material-symbols-outlined');
+                    if (activeIcon) activeIcon.style.fontVariationSettings = "'FILL' 1";
+                });
+            });
+        });
+    </script>
+</body></html>

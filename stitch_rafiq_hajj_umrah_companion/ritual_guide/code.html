@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>Rafiq - AI Ritual Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#3f4940",
+                    "primary-container": "#006432",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-container": "#eeeef0",
+                    "tertiary-fixed-dim": "#c9c6c0",
+                    "outline": "#6f7a6f",
+                    "surface": "#f9f9fc",
+                    "surface-variant": "#e2e2e5",
+                    "tertiary": "#3f3f3a",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#fed65b",
+                    "surface-container-high": "#e8e8ea",
+                    "surface-tint": "#126c39",
+                    "inverse-primary": "#85d99a",
+                    "on-secondary-fixed-variant": "#574500",
+                    "primary-fixed": "#a0f5b4",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#cecbc5",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed-variant": "#005228",
+                    "error-container": "#ffdad6",
+                    "outline-variant": "#bfc9bd",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#8ade9f",
+                    "secondary-fixed-dim": "#e9c349",
+                    "secondary": "#735c00",
+                    "inverse-surface": "#2f3133",
+                    "inverse-on-surface": "#f0f0f3",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1c1c18",
+                    "tertiary-fixed": "#e5e2db",
+                    "on-surface": "#1a1c1e",
+                    "background": "#f9f9fc",
+                    "secondary-fixed": "#ffe088",
+                    "tertiary-container": "#575651",
+                    "surface-container-highest": "#e2e2e5",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#00210c",
+                    "primary-fixed-dim": "#85d99a",
+                    "surface-container-low": "#f3f3f6",
+                    "surface-bright": "#f9f9fc",
+                    "on-secondary-container": "#745c00",
+                    "primary": "#004a23",
+                    "surface-dim": "#dadadc",
+                    "on-tertiary-fixed-variant": "#474742",
+                    "on-background": "#1a1c1e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "margin-desktop": "120px",
+                    "sm": "8px",
+                    "unit": "8px",
+                    "xxl": "64px",
+                    "margin-mobile": "20px",
+                    "xl": "40px",
+                    "md": "16px",
+                    "gutter": "16px",
+                    "xs": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Lexend"],
+                    "title-md": ["Lexend"],
+                    "body-md": ["Lexend"],
+                    "arabic-display": ["Lexend"],
+                    "headline-lg-mobile": ["Lexend"],
+                    "body-lg": ["Lexend"],
+                    "label-lg": ["Lexend"],
+                    "display-lg": ["Lexend"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "title-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "arabic-display": ["36px", {"lineHeight": "52px", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "600"}],
+                    "display-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(0, 100, 50, 0.15);
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bfc9bd;
+            border-radius: 10px;
+        }
+        .step-active {
+            border-left: 4px solid #006432;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top App Bar -->
+<header class="bg-surface shadow-sm fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-variant flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional, close-up portrait of a pilgrim named Abdullah Ahmed, wearing traditional white ihram clothing. The background is a soft-focus, minimalist modern environment with warm, natural sunlight casting gentle shadows. The photographic style is clean, high-contrast, and serene, fitting a premium spiritual guide application's aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVkZB5xhlEPVo4fni868fUBRd_9VgmICcYmCPPD2abeT1XGrv5RlosfZVe0t15C6P6VNIVOMMiOmo95PIgsSUfrc1HiV8GiyyXJnFjqYF3eopeurHWWyQaMqZvYUznbY648h8Bg_wWuPqP8CkMJfhPdI7DBk-qNhOFBDpkoj8Nr1Hup8xIdd2V0TUokaflqcpbJajaeQPjyflusBQhOoNeD8LW1P6dTs1DznNRGo8sj-JTbdOqzlN3TdVlhmlCnTbdbwIt3YxsBZ0"/>
+</div>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Rafiq</span>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-surface-variant/50 transition-colors active:scale-95">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+</header>
+<main class="pt-20 pb-32 px-margin-mobile max-w-2xl mx-auto space-y-md">
+<!-- Progress Header Card -->
+<section class="bg-surface-container-lowest rounded-xl p-md shadow-sm border border-outline-variant/30">
+<div class="flex justify-between items-start mb-sm">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Performing Umrah</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Step 3 of 7: Sa'i</p>
+</div>
+<div class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-lg text-label-lg">
+                    In Progress
+                </div>
+</div>
+<!-- Progress Bar -->
+<div class="w-full bg-surface-container rounded-full h-3 mb-2 flex overflow-hidden">
+<div class="bg-primary h-full w-[42%] rounded-full transition-all duration-500"></div>
+</div>
+<div class="flex justify-between font-label-lg text-label-lg text-outline">
+<span>Start</span>
+<span>Finish</span>
+</div>
+</section>
+<!-- Ritual Checklist -->
+<section class="space-y-md">
+<h3 class="font-title-md text-title-md text-on-surface ml-1">Ritual Steps</h3>
+<!-- Step 1: Completed -->
+<div class="bg-surface-container-low rounded-xl p-md flex gap-md items-start opacity-70 transition-all hover:opacity-100">
+<div class="bg-primary-container text-on-primary-container w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">1. Entering Ihram</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">State of consecration and intention at Meeqat.</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="bg-surface-container-low rounded-xl p-md flex gap-md items-start opacity-70 transition-all hover:opacity-100">
+<div class="bg-primary-container text-on-primary-container w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface">2. Tawaf</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Circumambulating the Kaaba seven times.</p>
+</div>
+</div>
+<!-- Step 3: ACTIVE -->
+<div class="bg-surface-container-lowest rounded-xl p-md flex gap-md items-start shadow-md ring-2 ring-primary step-active active-glow transition-all">
+<div class="bg-secondary-container text-on-secondary-container w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined font-bold">directions_walk</span>
+</div>
+<div class="space-y-md">
+<div>
+<h4 class="font-title-md text-title-md text-primary">3. Sa'i</h4>
+<p class="font-body-md text-body-md text-on-surface mt-1 leading-relaxed">Walking seven times between the hills of Safa and Marwa.</p>
+</div>
+<!-- Dua Section (Large Text for Easy Reading) -->
+<div class="bg-surface-container-highest p-md rounded-lg space-y-sm">
+<span class="font-label-lg text-label-lg text-primary-container uppercase tracking-wider flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">menu_book</span> Recommended Dua
+                        </span>
+<p class="font-arabic-display text-arabic-display text-on-surface text-right leading-[1.6]" dir="rtl">
+                            إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ
+                        </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant italic">
+                            "Indeed, Safa and Marwa are among the symbols of Allah..."
+                        </p>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-title-md text-title-md shadow-lg active:scale-95 transition-transform">
+                        Complete Step
+                    </button>
+</div>
+</div>
+<!-- Step 4: Upcoming -->
+<div class="bg-surface-container-low rounded-xl p-md flex gap-md items-start border border-outline-variant/20">
+<div class="bg-outline-variant/20 text-outline w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+<span class="font-title-md text-title-md">4</span>
+</div>
+<div>
+<h4 class="font-label-lg text-label-lg text-outline">Halq or Taqsir</h4>
+<p class="font-body-md text-body-md text-on-surface-variant/60 mt-1">Shaving or cutting of the hair to exit Ihram.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- AI Floating Chat Input -->
+<div class="fixed bottom-24 left-0 w-full px-margin-mobile z-40 max-w-2xl mx-auto right-0">
+<div class="bg-surface-container-lowest shadow-xl rounded-full p-2 flex items-center gap-2 border border-primary/10">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container">psychology</span>
+</div>
+<input class="flex-grow bg-transparent border-none focus:ring-0 text-body-md font-body-md placeholder:text-outline/60 px-2" placeholder="Ask Rafiq about this ritual..." type="text"/>
+<button class="bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center h-20 pb-safe px-4 bg-surface-container shadow-[0_-2px_10px_rgba(0,0,0,0.05)] z-50 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">map</span>
+<span class="font-label-lg text-label-lg">Map</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-lg text-label-lg">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">checklist_rtl</span>
+<span class="font-label-lg text-label-lg">Rituals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-90 duration-200" href="#">
+<span class="material-symbols-outlined">forum</span>
+<span class="font-label-lg text-label-lg">Chat</span>
+</a>
+</nav>
+<!-- Backdrop Blur for AI Interactions (Hidden by default) -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-[12px] z-[55] hidden transition-opacity duration-300 opacity-0" id="ai-backdrop"></div>
+<script>
+        // Simple micro-interaction for AI input
+        const input = document.querySelector('input');
+        const backdrop = document.getElementById('ai-backdrop');
+
+        input.addEventListener('focus', () => {
+            // Logic to simulate focus and potential modal expansion
+            console.log('AI Input focused');
+        });
+
+        // Scroll effect for header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>
